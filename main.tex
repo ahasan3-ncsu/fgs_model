@@ -1,0 +1,170 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx, xcolor, placeins}
+\usepackage{amsmath, booktabs}
+
+\title{Fission gas swelling}
+\author{ATM Jahid Hasan}
+
+\begin{document}
+\maketitle
+
+
+\section{Motivation}
+
+
+\FloatBarrier
+\section{Computational details}
+We start with the proposition that the fission gas swelling behavior as a
+function of fission density can be modeled as the summation of two logistic
+functions. The previous model developed by Dr. Beeler also had the same
+premise.
+
+\begin{align}
+	f_1 &= \frac{A}{1+\exp[-B(F_d-C)]} \\
+	f_2 &= \frac{L}{1+\exp[-M(F_d-N)]} \\
+	fgs &= f_1 + f_2
+\end{align}
+
+To find the parameters (A, B, C, L, M, and N) of the two logistic functions
+mentioned above, we decompose the fission gas swelling data of the nominal
+configuration (fission rate = $6 \times 10^{14}$ fiss/cm$^3$/s and temperature
+= $88^{\circ}$ C) based on the derivative. Figure \ref{fig:ideal} shows the
+fits, and Figure \ref{fig:dd} shows the derivative of a typical fission gas
+swelling curve. The local minimum around $3 \times 10^{21}$ fiss/cm$^3$ can
+also be observed. The decomposition is based on the local minima.
+
+\begin{figure}
+	\centering
+	\includegraphics[height=7cm]{images/ideal.png}
+	\caption{The ideal fit. Only fission density dependence is considered.}
+	\label{fig:ideal}
+\end{figure}
+
+\begin{figure}
+	\centering
+	\includegraphics[height=7cm]{images/derivative.png}
+	\caption{Typical derivative of fission gas swelling as a function of
+	fission density.}
+	\label{fig:dd}
+\end{figure}
+
+
+\FloatBarrier
+\section{Results}
+The fits shown in Figure \ref{fig:ideal} stems from finding the optimal
+parameters (A-N) for different grain sizes. The parameter values as a function
+of grain size are visualized in Figure \ref{fig:params}. The variation in B and
+C has little importance. So, these parameters are fixed to nominal values. The
+other parameters (A, L, M, N) are then made functions of grain size. The fits,
+where both fission density and grain size are considered, are shown in Figure
+\ref{fig:2dep}. 3D plots are also included in Figures \ref{fig:3d1} and
+\ref{fig:3d2}.
+
+\begin{figure}
+	\centering
+	\includegraphics[height=7cm]{images/params.png}
+	\caption{Parameters against grain size.}
+	\label{fig:params}
+\end{figure}
+
+\begin{figure}
+	\centering
+	\includegraphics[height=7cm]{images/2dep.png}
+	\caption{Fit with fission density and grain size dependence.}
+	\label{fig:2dep}
+\end{figure}
+
+\begin{figure}
+	\centering
+	\includegraphics[trim=1cm 4cm 1cm 4cm, clip]{images/3dPlot_1a.png}
+	\caption{3d graph of fission density and grain size dependence.}
+	\label{fig:3d1}
+\end{figure}
+
+\begin{figure}
+	\centering
+	\includegraphics[trim=1cm 4cm 1cm 4cm, clip]{images/3dPlot_2a.png}
+	\caption{3d graph of fission density and grain size dependence. A
+	second view.}
+	\label{fig:3d2}
+\end{figure}
+
+Afterwards, we explored the dependency of fission gas swelling on fission rate
+and temperature. Considering the trade-off between model complexity and
+accuracy of prediction, we chose a function that is quadratic in fission rate
+and linear in temperature to be multiplied to the already established functions
+of fission density and grain size. This multiplicative function is adjusted so
+that it produces 1 for the nominal values of fission rate and temperature.
+Equations \ref{eq:ms} - \ref{eq:me} describes the final model. There are 20
+optimized parameters in this model.
+
+\begin{align}
+	FGS &= [f_1(F_d, D) + f_2(F_d, D)] \times f_3(r, T) \label{eq:ms} \\
+	f_1(F_d, D) &= \frac{A}{1+\exp[-3.08(F_d-0.932)]} \\
+	f_2(F_d, D) &= \frac{L}{1+\exp[-M(F_d-N)]} \\
+	A(D) &= 2.53 \exp[-0.606(D-4.27)] + 0.45\\
+	L(D) &= 38.4 \exp[-0.0916D] \log[0.757D] + 17.9 \\
+	M(D) &= 1.78 \exp[-0.59(D-2.14)] + 1.15 \\
+	N(D) &= 2.95 [2.04-\exp(-0.24D)] \\
+	f_3(r, T) &= 0.00251(r-6)^2 + 0.107(r-6) + 0.009(T-88) + 1 \label{eq:me}
+\end{align}
+
+The model predictions for different fission rates at nominal temperature are
+shown in Figure \ref{fig:t88}. The predictions for the lowest and the highest
+coolant inlet temperatures (among the temperatures simulated in DART for the
+fuel gas swelling dataset) are displayed in Figures \ref{fig:t60} and
+\ref{fig:t120}, respectively. We also note that the model prediction has the
+largest error for the high fission rate, high temperature, and small grain size
+system. A few useful metrics for the developed model are provided in Table
+\ref{tab:metric}.
+
+\begin{table}[ht]
+\centering
+\caption{Some metrics for the developed model.}
+\label{tab:metric}
+\begin{tabular}{ll}
+\toprule
+Metric & Score \\
+\midrule
+Explained variance score & 0.993 \\
+$R^2$ score              & 0.993 \\
+Mean absolute error      & 0.747 (in FGS) \\
+Max error                & 8.137 (in FGS) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{images/temp88.png}
+	\caption{Model predictions for the nominal temperature ($88^{\circ}$
+	C).}
+	\label{fig:t88}
+\end{figure}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{images/temp60.png}
+	\caption{Model predictions for $60^{\circ}$ C (the lowest coolant inlet
+	temperature).}
+	\label{fig:t60}
+\end{figure}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{images/temp120.png}
+	\caption{Model predictions for $120^{\circ}$ C (the highest coolant
+	inlet temperature).}
+	\label{fig:t120}
+\end{figure}
+
+
+\FloatBarrier
+\section{Conclusion}
+
+
+%\bibliographystyle{unsrt}
+%\bibliography{ref.bib}
+
+\end{document}
