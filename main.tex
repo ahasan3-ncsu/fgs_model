@@ -3,14 +3,38 @@
 \usepackage{graphicx, xcolor, placeins}
 \usepackage{amsmath, booktabs}
 
-\title{Fission gas swelling}
+\title{Development of a fission gas swelling model for U-Mo fuel incorporating
+fission density, grain size, fission rate, and coolant inlet temperature}
 \author{ATM Jahid Hasan}
 
 \begin{document}
 \maketitle
 
 
+\begin{abstract}
+What to write? Start with some USHPRR motivation. Engineering scale models
+need something with functions, something with low overhead. Talk about the
+previous model and why we need a new one. How did we find the new one? How
+to talk about the methods? Maybe on a surface level! Then we need some metrics.
+The rest should be done in abaqus. Need to contact Dr. Hakan.
+\end{abstract}
+
+
 \section{Motivation}
+There is a renewed interest in U-Mo fuel due to its forthcoming application in
+high performance research reactors in the United States. Research reactors need
+fuels that can operate at high power and fission density at lower temperatuers.
+The U-Mo fuel is being investigated for these purposes. The main issue with the
+U-Mo fuel is excessive swelling during operation \cite{beeler2018}. To account
+for this swelling in the fuel design, a predictive fission gas swelling (FGS)
+model is needed. To that end, Beeler et al. introduced an engineering-scale FGS
+model that includes initial grain size, fission density, fission rate, and
+coolant inlet temperature \cite{annualreport2021}. This model was fitted to the
+data obtained from the simulations performed using the dispersion analysis
+research tool (DART) \cite{ye2023}. However, newly simulated data from DART
+calls for modification of the preexisting FGS model, mostly because of the
+inclusion of smaller grain size systems. In this work, a better equipped model
+is proposed for the prediction of FGS in U-Mo fuel.
 
 
 \FloatBarrier
@@ -25,6 +49,12 @@ premise.
 	f_2 &= \frac{L}{1+\exp[-M(F_d-N)]} \\
 	fgs &= f_1 + f_2
 \end{align}
+
+This generic model is fitted to a dataset containing 5 unique grain sizes (1.34
+- 34 $\mu m$), 5 unique fission rates ($2 \times 10^{14} - 10 \times 10^{14}$
+fission/cm$^3$/s), 5 unique coolant inlet temperatures ($60^{\circ} -
+120^{\circ}$ C), and fission density ranging from 0 to $7 \times 10^{21}$
+fission/cm$^3$.
 
 To find the parameters (A, B, C, L, M, and N) of the two logistic functions
 mentioned above, we decompose the fission gas swelling data of the nominal
@@ -163,8 +193,15 @@ Max error                & 8.137 (in FGS) \\
 \FloatBarrier
 \section{Conclusion}
 
+An updated FGS model is generated that incorporates fission density, grain
+size, fission rate, and coolant inlet temperature. Functional relationships
+relating the state variables of interest to the FGS have been established
+through the development of this model. The model predicts the FGS within the
+parameter ranges of the dataset extremely well. It will be used in the
+engineering-scale models of the U-Mo fuel to simulate swelling more reliably.
 
-%\bibliographystyle{unsrt}
-%\bibliography{ref.bib}
+
+\bibliographystyle{unsrt}
+\bibliography{ref.bib}
 
 \end{document}
